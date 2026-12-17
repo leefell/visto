@@ -68,6 +68,8 @@ export function detectPii(line) {
 function decodeText(bytes) {
   try {
     const content = decoder.decode(bytes)
+    // Caracteres de controle indicam arquivo binário: é exatamente o que se quer detectar.
+    // oxlint-disable-next-line no-control-regex
     return /[\x00-\x08\x0B\x0E-\x1F]/.test(content) ? null : content
   } catch {
     return null
@@ -81,6 +83,8 @@ function displayPath(path) {
     .replace(cardCandidate, (candidate) =>
       isValidCard(candidate.replace(/\D/g, '')) ? '[mascarado]' : candidate,
     )).join('/')
+  // Escapa caracteres de controle no nome do arquivo antes de imprimir no terminal.
+  // oxlint-disable-next-line no-control-regex
   return masked.replace(/[\x00-\x1F\x7F]/g, (character) =>
     '\\x' + character.charCodeAt(0).toString(16).padStart(2, '0'),
   )
