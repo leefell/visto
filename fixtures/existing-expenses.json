@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "expenses": [
+    { "id": "gasto-jantar", "date": "2026-10-27", "description": "Jantar de aniversário", "amountCents": 8790, "card": "Nubank Alexandre" },
+    { "id": "gasto-mercado-a", "date": "2026-10-20", "description": "Compras do mês", "amountCents": 23147, "card": "Nubank Alexandre" },
+    { "id": "gasto-mercado-b", "date": "2026-10-20", "description": "Mercado (rachado)", "amountCents": 23147, "card": "Nubank Alexandre" },
+    { "id": "gasto-cafe", "date": "2026-10-16", "description": "Café", "amountCents": 890, "card": "Nubank Alexandre" },
+    { "id": "gasto-outro-cartao", "date": "2026-11-08", "description": "Remédio", "amountCents": 4530, "card": "Ourocard Mãe" }
+  ]
+}
