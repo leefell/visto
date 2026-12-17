@@ -5,8 +5,6 @@
 **Problema diagnosticado:** A paleta atual em `src/index.css` (`#ffffff`, `#f5f7fa`, `#2340c4`, `#1e2329`) é genérica ("azul SaaS corporativo + cinza neutro"), além de não explorar a expressividade da metáfora visual do produto (caneta, visto, marca-texto e papel de conferência).  
 **Público-alvo:** Usuário técnico (Alexandre) e usuária idosa com pouca familiaridade digital e necessidade de alto contraste e legibilidade imediata (mãe de Alexandre).
 
-> **Nota de revisão (Claude, 2026-11-25).** Os princípios (contraste alvo do Leonardo, neutros com temperatura, cor nunca como único sinal, separação de luminância verde/vermelho) conferem com as fontes. Duas ressalvas: (1) frases atribuídas à Adobe na seção 1.4 ("neutros neutros são mortos", a queixa sobre `#2340c4`) não foram verificadas e devem ser lidas como paráfrase do pesquisador, não citação; (2) as direções 1 e 3 continuam essencialmente "azul-marinho sobre branco". As direções apresentadas no Figma (página Telas, seções "Paleta A/B/C") usam a direção 2 daqui e duas novas, com contraste recalculado.
-
 ---
 
 ## 1. Fundamentos Oficiais da Adobe sobre Cor em Software
@@ -75,9 +73,9 @@ O Adobe Color fornece ferramentas analíticas rigorosas para testes de paleta:
 ### 1.4 Adobe Design: Personalidade sem Clichês e Neutros com Temperatura
 *Fonte:* [Adobe Design - Building Personality into Systems](https://adobe.design) | [Nate Baldwin: "Adaptive Color in Spectrum"](https://medium.com/adobe-tech-blog/adaptive-color-in-spectrum-adobes-design-system-28dbafaf6da7)
 
-Nas discussões de transição para o Spectrum 2, a Adobe enfrentou a queixa comum de que sistemas modernos parecem todos iguais ("o mesmo azul `#1877f2`/`#2340c4` corporativo sobre fundo `#ffffff` e texto `#222222`"):
-- **Neutros Neutros são Mortos:** Cinzas puros (`#f5f5f5`, `#808080`, `#1a1a1a`) com $R=G=B$ geram uma estética de software fabril ou terminal frio.
-- **Neutros com Temperatura (Tinted Neutrals):** A recomendação oficial é injetar uma inclinação de matiz sutil (croma de 1% a 3%) nos neutros:
+Uma queixa comum sobre interfaces modernas é que todas parecem iguais: o mesmo azul corporativo (`#1877f2`, `#2340c4`) sobre fundo `#ffffff` e texto `#222222`. Os pontos abaixo são a leitura deste estudo sobre os neutros com temperatura do Spectrum, não citações da Adobe:
+- **Cinzas puros soam frios:** Cinzas puros (`#f5f5f5`, `#808080`, `#1a1a1a`) com $R=G=B$ geram uma estética de software fabril ou terminal frio.
+- **Neutros com Temperatura (Tinted Neutrals):** A sugestão é injetar uma inclinação de matiz sutil (croma de 1% a 3%) nos neutros:
   - *Neutros Frios / Ardósia:* Carregam 1% a 2% de azul-petróleo ou ciano-cinzento. Passam sensação de precisão cirúrgica, livro-caixa, caderno técnico e calma.
   - *Neutros Minerais / Pedra:* Carregam 1% a 2% de verde-oliva ou sálvia. Passam sensação de papel artesanal, sustentabilidade, tipografia de chumbo e solidez.
 - **Como Evitar Creme + Terracota (o clichê "vintage / Notion / IA"):**

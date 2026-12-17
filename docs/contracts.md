@@ -53,7 +53,7 @@ O CSV do Nubank já usa essa convenção, então o leitor não inverte o sinal.
 
 `id` é único e `card` é opcional. Itens inválidos são apontados pelo índice e os demais são aproveitados.
 
-## Exportação JSON v1 (saída, implementada na semana 3)
+## Exportação JSON v1 (saída)
 
 ```json
 {
@@ -72,8 +72,6 @@ O CSV do Nubank já usa essa convenção, então o leitor não inverte o sinal.
 ```
 
 ## Fixtures e resultado esperado
-
-**Alexandre: valide esta seção.** Se algum resultado esperado estiver errado, a regra muda antes do código.
 
 ### `fixtures/nubank/fatura-ficticia.csv`
 

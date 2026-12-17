@@ -1,6 +1,12 @@
 # Importador de faturas de cartão
 
-**Status** · Proposta v0.3. Inclui uso por mais de uma pessoa (cada uma no seu aparelho), conferência linha a linha com exportação para planilha, tratamento de dados pessoais, tipo `tarifa`, sugestão fraca de repetição e exportação v1 com `items` e `links`.
+**Status** · Proposta v0.4. Inclui uso por mais de uma pessoa (cada uma no seu aparelho), conferência linha a linha com exportação para planilha, tratamento de dados pessoais, tipo `tarifa`, sugestão fraca de repetição, exportação v1 com `items` e `links` e o formato da fatura do Banco do Brasil/Ourocard.
+
+**Mudanças desde a v0.3**
+
+- A fatura do Ourocard só existe em PDF (ver `docs/research/bb-ourocard.md`). CSV, OFX, TXT, XLSX e BBT são formatos do extrato da conta corrente, não da fatura. O leitor do BB passa a ser um parser de PDF.
+- A fatura em aberto do Ourocard não pode ser baixada. O PDF só sai depois do fechamento.
+- O CSV do Nubank foi confirmado com um arquivo real.
 
 **Mudanças desde a v0.2**
 
@@ -47,7 +53,7 @@ Faturas contêm dados pessoais: nome completo, limite de crédito e, no Banco do
 - Começar pelo CSV de fatura do Nubank, incluindo faturas em aberto. CSV e OFX podem ser solicitados com a fatura em aberto e são enviados por e-mail. O PDF está disponível para faturas fechadas. Validar o cabeçalho e os tipos de lançamento com uma amostra anonimizada ou fictícia no formato do banco.
 - Receber uma lista opcional de gastos existentes por um JSON normalizado e documentado. Incluir uma lista fictícia na demo.
 - Revisar, confirmar e exportar em JSON versionado (organizaME) e em planilha CSV (conferência).
-- **Banco do Brasil/Ourocard sobe de prioridade**, porque é o cartão da mãe. Confirmar quais formatos (PDF, XLSX, CSV, OFX, TXT, BBT) se referem à fatura do cartão e se a fatura em aberto pode ser exportada. Priorizar CSV, se disponível. Ele é o segundo leitor.
+- **Banco do Brasil/Ourocard sobe de prioridade**, porque é o cartão da mãe. A fatura do cartão só existe em PDF e só depois do fechamento, então o segundo leitor é um parser de PDF com pdf.js, reaproveitando `pdf-text.ts`.
 - Nubank PDF e Nubank OFX ficam como candidatos a leitores seguintes.
 
 ## Fluxo de uso
@@ -87,9 +93,9 @@ Os contratos ficam documentados em `docs/contracts.md`, junto com as fixtures.
 
 ## Formatos observados
 
-- **Nubank CSV (fatura)** · Formato esperado `date,title,amount` em UTF-8, com data ISO, valor positivo para compra e negativo para pagamento e estorno, e parcela no título (`... - Parcela 2/6`). **Ainda não confirmado com arquivo real.** O leitor fica isolado para ajuste.
+- **Nubank CSV (fatura)** · Formato esperado `date,title,amount` em UTF-8, com data ISO, valor positivo para compra e negativo para pagamento e estorno, e parcela no título (`... - Parcela 2/6`). Confirmado com um arquivo real.
 - **Nubank PDF (fatura fechada)** · Implementado (`src/readers/nubank-pdf.ts`) e validado localmente com uma fatura real: 19 lançamentos, total por titular e pagamentos batendo com o PDF. Texto extraído no navegador com pdf.js, servido pelo próprio app. `sourceLine` é a posição do lançamento na fatura. Observado numa fatura real. A seção "TRANSAÇÕES" é agrupada por titular. Cada linha traz `DD MMM` sem ano, o final do cartão (`•••• 1234`) ou um marcador NuPay, a descrição e o valor `R$ 1.234,56` (negativo com `−R$`). Estornos aparecem como `Estorno de "..."`, às vezes com uma linha de detalhe que inclui a data da compra original. Pagamentos ficam numa seção separada, `Pagamento em DD MMM`. Parcelas aparecem no título (`- Parcela 7/10`). As páginas anteriores trazem nome, limite e resumo, que devem ser descartados.
-- **Banco do Brasil/Ourocard** · A confirmar. Pode conter CPF, que precisa ser descartado no parser.
+- **Banco do Brasil/Ourocard (fatura fechada)** · Só PDF (pesquisa em `docs/research/bb-ourocard.md`). O PDF traz nome, CPF, endereço, agência e conta no cabeçalho e no boleto. O leitor ignora o cabeçalho e o boleto inteiros e mantém só os 4 últimos dígitos do cartão. O PDF pode vir protegido por senha (às vezes o CPF). Parcelas aparecem como `ESTABELECIMENTO PARC XX/YY`, e cartões adicionais vêm em blocos por portador.
 
 ## Arquitetura proposta
 
@@ -128,16 +134,14 @@ Os contratos ficam documentados em `docs/contracts.md`, junto com as fixtures.
 3. **Semana 3** · Persistir as confirmações (perfis, cifra opcional, apagar), implementar as exportações JSON e CSV e testar reimportação e reexportação. Levantar o formato do BB.
 4. **Semana 4** · Validar faturas reais locais (Nubank e BB), publicar a demo com fixtures fictícias e preparar o README com instruções, vídeo curto e links para os testes de duplicidade e correspondência.
 
-Para trabalho com Claude e Codex, esta especificação e as fixtures ficam no repositório. Alexandre valida primeiro os exemplos esperados. Claude implementa o fluxo e Codex revisa o diff contra os exemplos e os critérios de aceite.
-
 ## Decisões
 
 | Decisão | Situação |
 | --- | --- |
-| Formato do Nubank | CSV primeiro. Estrutura a confirmar com arquivo real. PDF observado e candidato a leitor seguinte. |
-| Formato do Ourocard | A confirmar. Segundo leitor, por ser o cartão da mãe. |
+| Formato do Nubank | CSV e PDF implementados, ambos validados com faturas reais. |
+| Formato do Ourocard | PDF da fatura fechada. Segundo leitor, por ser o cartão da mãe. |
 | Saída | JSON v1 (`items` + `links`) para o organizaME e CSV de conferência para planilha. Integração direta fica como evolução. |
 | Compras parecidas | Sugerir e pedir confirmação manual, com sugestão forte e fraca. |
 | Onde roda | Navegador, cada pessoa no seu aparelho, com perfis locais e sem servidor. |
 | Tarifas | Tipo `tarifa`, desmarcado por padrão. |
-| Deploy da demo | A decidir na semana 4. |
+| Deploy da demo | Estática (GitHub Pages ou Vercel), só com fixtures fictícias. |

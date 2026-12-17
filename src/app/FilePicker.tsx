@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 
 /** Botão de escolher arquivo + área de arrastar. Lê os bytes só no navegador. */
 export function FilePicker({
@@ -14,9 +14,10 @@ export function FilePicker({
   className?: string
   overClassName?: string
 }) {
-  const input = useRef<HTMLInputElement>(null)
+  // Elemento guardado em estado (callback ref), para que `open` não leia ref durante o render.
+  const [input, setInput] = useState<HTMLInputElement | null>(null)
   const [over, setOver] = useState(false)
-  const open = useCallback(() => input.current?.click(), [])
+  const open = useCallback(() => input?.click(), [input])
 
   const read = async (file: File | undefined) => {
     if (!file) return
@@ -38,7 +39,7 @@ export function FilePicker({
       }}
     >
       <input
-        ref={input}
+        ref={setInput}
         type="file"
         accept={accept}
         className="sr-only"
